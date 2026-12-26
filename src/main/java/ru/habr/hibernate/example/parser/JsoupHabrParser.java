@@ -86,7 +86,7 @@ public class JsoupHabrParser implements HabrParser {
             previewText = previewText.substring(0, 1000);
         }
 
-        Element img = article.selectFirst(".tm-article-snippet__lead-image img, img.tm-media-object__img");
+        Element img = article.selectFirst("img.lead-image, .lead .cover img, .tm-article-snippet__lead-image img");
         String imageUrl = img != null ? blankToNull(img.attr("src")) : null;
 
         ParsedAuthorDto author = parseAuthor(article);
