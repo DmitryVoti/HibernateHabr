@@ -1,0 +1,78 @@
+2026-12-25 23:53:10.994 [main] INFO  r.h.hibernate.example.app.AppRunner - H2 консоль доступна по адресу: http://198.18.0.1:8082
+2026-12-25 23:53:11.058 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-25 23:53:11.466 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-25 23:53:11.641 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABRDB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-25 23:53:12.519 [pool-2-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #1)
+2026-12-25 23:53:12.854 [pool-2-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:53:12.854339300] Синхронизировано статей: 2
+2026-12-25 23:53:22.856 [pool-2-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #2)
+2026-12-25 23:53:22.890 [pool-2-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:53:22.890582200] Синхронизировано статей: 2
+2026-12-25 23:53:32.892 [pool-2-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #3)
+2026-12-25 23:53:32.900 [pool-2-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:53:32.900518900] Синхронизировано статей: 2
+2026-12-25 23:53:42.902 [pool-2-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #4)
+2026-12-25 23:53:42.911 [pool-2-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:53:42.911522700] Синхронизировано статей: 2
+2026-12-25 23:53:52.912 [pool-2-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #5)
+2026-12-25 23:53:52.920 [pool-2-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:53:52.920098700] Синхронизировано статей: 2
+2026-12-25 23:53:53.255 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
+2026-12-25 23:53:53.260 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
+2026-12-25 23:54:20.739 [main] INFO  r.h.hibernate.example.app.AppRunner - H2 консоль доступна по адресу: http://198.18.0.1:8082
+2026-12-25 23:54:20.790 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-25 23:54:21.157 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-25 23:54:21.316 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABRDB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-25 23:54:22.284 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #1)
+2026-12-25 23:54:22.648 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:54:22.648100800] Синхронизировано статей: 2
+2026-12-25 23:54:32.651 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #2)
+2026-12-25 23:54:32.674 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:54:32.674174600] Синхронизировано статей: 2
+2026-12-25 23:54:42.676 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #3)
+2026-12-25 23:54:42.683 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:54:42.683797100] Синхронизировано статей: 2
+2026-12-25 23:54:52.685 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #4)
+2026-12-25 23:54:52.696 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:54:52.696291500] Синхронизировано статей: 2
+2026-12-25 23:55:02.698 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #5)
+2026-12-25 23:55:02.708 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:55:02.708326800] Синхронизировано статей: 2
+2026-12-25 23:55:12.710 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #6)
+2026-12-25 23:55:12.720 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:55:12.720346900] Синхронизировано статей: 2
+2026-12-25 23:55:22.721 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #7)
+2026-12-25 23:55:22.732 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:55:22.732186] Синхронизировано статей: 2
+2026-12-25 23:55:32.733 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #8)
+2026-12-25 23:55:32.742 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:55:32.742181900] Синхронизировано статей: 2
+2026-12-25 23:55:42.742 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #9)
+2026-12-25 23:55:42.751 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:55:42.751938400] Синхронизировано статей: 2
+2026-12-25 23:55:52.753 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #10)
+2026-12-25 23:55:52.761 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:55:52.761538] Синхронизировано статей: 2
+2026-12-25 23:56:02.762 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #11)
+2026-12-25 23:56:02.771 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:56:02.771391200] Синхронизировано статей: 2
+2026-12-25 23:56:12.772 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #12)
+2026-12-25 23:56:12.779 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:56:12.779326800] Синхронизировано статей: 2
+2026-12-25 23:56:22.780 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #13)
+2026-12-25 23:56:22.788 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:56:22.788614400] Синхронизировано статей: 2
+2026-12-25 23:56:32.790 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #14)
+2026-12-25 23:56:32.797 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:56:32.797783600] Синхронизировано статей: 2
+2026-12-25 23:56:42.801 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #15)
+2026-12-25 23:56:42.809 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:56:42.809044700] Синхронизировано статей: 2
+2026-12-25 23:56:52.811 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #16)
+2026-12-25 23:56:52.818 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:56:52.818778700] Синхронизировано статей: 2
+2026-12-25 23:57:02.820 [pool-1-thread-1] INFO  r.h.h.example.parser.MockHabrParser - Используется MockHabrParser (запуск #17)
+2026-12-25 23:57:02.827 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-25T23:57:02.827617300] Синхронизировано статей: 2
+2026-12-25 23:57:06.125 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
+2026-12-25 23:57:06.129 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
