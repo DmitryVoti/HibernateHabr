@@ -18,3 +18,5 @@
 2026-12-27 22:43:45.287 [pool-2-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-27T22:43:45.287448700] Синхронизировано статей: 20
 2026-12-27 22:47:49.086 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
 2026-12-27 22:47:49.089 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
+2026-12-27 23:24:51.978 [main] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-27 23:26:23.573 [main] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: http://127.0.0.1:1/invalid
