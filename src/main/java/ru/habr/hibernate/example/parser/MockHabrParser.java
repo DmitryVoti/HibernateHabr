@@ -2,8 +2,6 @@ package ru.habr.hibernate.example.parser;
 
 import lombok.extern.slf4j.Slf4j;
 import org.jsoup.nodes.Document;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;

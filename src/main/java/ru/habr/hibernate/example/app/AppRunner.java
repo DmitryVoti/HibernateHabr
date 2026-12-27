@@ -6,8 +6,6 @@ import org.h2.tools.Server;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 import org.jsoup.nodes.Document;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.fetcher.HabrPageFetcher;
 import ru.habr.hibernate.example.mapper.PublicationMapper;

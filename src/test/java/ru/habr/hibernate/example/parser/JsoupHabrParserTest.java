@@ -22,7 +22,7 @@ class JsoupHabrParserTest {
 
         assertNotNull(articles);
         assertFalse(articles.isEmpty());
-        assertNotNull(articles.get(0).title());
-        assertNotNull(articles.get(0).fullTextUrl());
+        assertNotNull(articles.getFirst().title());
+        assertNotNull(articles.getFirst().fullTextUrl());
     }
 }
