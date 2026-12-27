@@ -1,6 +1,7 @@
 package ru.habr.hibernate.example.parser;
 
 import lombok.extern.slf4j.Slf4j;
+import org.jsoup.nodes.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
@@ -18,7 +19,7 @@ public class MockHabrParser implements HabrParser {
     private final AtomicInteger runCounter = new AtomicInteger(0);
 
     @Override
-    public List<ParsedPublicationDto> parseArticles() {
+    public List<ParsedPublicationDto> parseArticles(Document document) {
         int run = runCounter.incrementAndGet();
         log.info("Используется MockHabrParser (запуск #{})", run);
 

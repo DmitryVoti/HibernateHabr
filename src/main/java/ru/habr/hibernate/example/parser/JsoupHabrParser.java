@@ -1,12 +1,9 @@
 package ru.habr.hibernate.example.parser;
 
 import lombok.extern.slf4j.Slf4j;
-import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
@@ -22,46 +19,29 @@ import java.util.regex.Pattern;
 @Slf4j
 public class JsoupHabrParser implements HabrParser {
 
-    private static final String DEFAULT_URL = "https://habr.com/ru/articles/";
-    private static final String USER_AGENT =
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
     private static final Pattern NUMBER_PATTERN = Pattern.compile("(\\d+)");
 
-    private final String feedUrl;
-
-    public JsoupHabrParser() {
-        this(DEFAULT_URL);
-    }
-
-    public JsoupHabrParser(String feedUrl) {
-        this.feedUrl = feedUrl;
-    }
-
     @Override
-    public List<ParsedPublicationDto> parseArticles() {
+    public List<ParsedPublicationDto> parseArticles(Document document) {
+        if (document == null) {
+            log.warn("Передан null Document в JsoupHabrParser");
+            return List.of();
+        }
+
+        String source = document.location().isBlank() ? "document" : document.location();
+        Elements articles = document.select("article.tm-articles-list__item");
+        log.info("Найдено карточек статей на {}: {}", source, articles.size());
+
         List<ParsedPublicationDto> result = new ArrayList<>();
-        try {
-            Document doc = Jsoup.connect(feedUrl)
-                    .userAgent(USER_AGENT)
-                    .timeout(15_000)
-                    .get();
-
-            Elements articles = doc.select("article.tm-articles-list__item");
-            log.info("Найдено карточек статей на {}: {}", feedUrl, articles.size());
-
-            for (Element article : articles) {
-                try {
-                    ParsedPublicationDto dto = parseArticle(article);
-                    if (dto != null) {
-                        result.add(dto);
-                    }
-                } catch (Exception e) {
-                    log.error("Ошибка парсинга отдельной карточки статьи: {}", e.getMessage(), e);
+        for (Element article : articles) {
+            try {
+                ParsedPublicationDto dto = parseArticle(article);
+                if (dto != null) {
+                    result.add(dto);
                 }
+            } catch (Exception e) {
+                log.error("Ошибка парсинга отдельной карточки статьи: {}", e.getMessage(), e);
             }
-        } catch (Exception e) {
-            log.error("Не удалось загрузить ленту Habr [{}]: {}", feedUrl, e.getMessage(), e);
         }
         return result;
     }
