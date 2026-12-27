@@ -18,6 +18,8 @@
         <h2.version>2.5.252</h2.version>
         <jsoup.version>1.23.2</jsoup.version>
         <logback.version>1.6.6</logback.version>
+        <jacoco.version>0.8.16</jacoco.version>
+        <jacoco.destFile>${project.build.directory}/jacoco.exec</jacoco.destFile>
     </properties>
 
     <dependencies>
@@ -93,16 +95,24 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+                <configuration>
+                    <argLine>@{argLine} -XX:+EnableDynamicAgentLoading</argLine>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.12</version>
+                <version>${jacoco.version}</version>
                 <executions>
                     <execution>
+                        <id>prepare-agent</id>
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
+                        <configuration>
+                            <propertyName>argLine</propertyName>
+                            <destFile>${jacoco.destFile}</destFile>
+                        </configuration>
                     </execution>
                     <execution>
                         <id>report</id>
@@ -110,6 +120,9 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
+                        <configuration>
+                            <dataFile>${jacoco.destFile}</dataFile>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
