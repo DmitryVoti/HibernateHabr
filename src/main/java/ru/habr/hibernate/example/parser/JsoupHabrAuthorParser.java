@@ -3,7 +3,6 @@ package ru.habr.hibernate.example.parser;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import ru.habr.hibernate.example.dto.ParsedAuthorDto;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 
 import java.math.BigDecimal;
 

@@ -5,12 +5,10 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
-import ru.habr.hibernate.example.dto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
 import ru.habr.hibernate.example.fetcher.JsoupHabrAuthorPageFetcher;
 import ru.habr.hibernate.example.service.HabrAuthorLoader;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;

@@ -219,3 +219,26 @@ insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,de
 2026-12-28 21:34:11.511 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Moisey777/
 2026-12-28 21:34:11.733 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
 2026-12-28 21:34:12.366 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T21:34:12.366125400] Синхронизировано статей: 20
+2026-12-28 21:39:12.367 [pool-1-thread-1] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: https://habr.com/ru/articles/
+2026-12-28 21:39:12.590 [pool-1-thread-1] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 21:39:12.591 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/andruha80/
+2026-12-28 21:39:12.675 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Anastasia_Beriukhova/
+2026-12-28 21:39:12.922 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ilyshaya/
+2026-12-28 21:39:13.099 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TraPhro/
+2026-12-28 21:39:13.486 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Melamed69/
+2026-12-28 21:39:13.638 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ViRtI862/
+2026-12-28 21:39:13.875 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/mipo256/
+2026-12-28 21:39:14.185 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Latex/
+2026-12-28 21:39:14.384 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Ararkesh/
+2026-12-28 21:39:14.556 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Tatsuya_Hoshino/
+2026-12-28 21:39:14.762 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/lennikov/
+2026-12-28 21:39:14.966 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/CaeserXIV/
+2026-12-28 21:39:15.117 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/youuma1/
+2026-12-28 21:39:15.321 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/loft-gym/
+2026-12-28 21:39:15.460 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Engineerprivacy/
+2026-12-28 21:39:15.705 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/T1_IT/
+2026-12-28 21:39:15.779 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/MaFrance351/
+2026-12-28 21:39:15.854 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Kharsirr/
+2026-12-28 21:39:16.060 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Moisey777/
+2026-12-28 21:39:16.259 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
+2026-12-28 21:39:16.630 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T21:39:16.630940300] Синхронизировано статей: 20

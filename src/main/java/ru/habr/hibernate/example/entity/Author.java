@@ -36,7 +36,6 @@ public class Author {
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Publication> publications = new ArrayList<>();
 
-    // Задание 1: методы синхронизации связи
     public void addPublication(Publication publication) {
         if (publication == null) {
             return;
@@ -53,7 +52,6 @@ public class Author {
         publication.setAuthor(null);
     }
 
-    // Задание 2: equals и hashCode
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
