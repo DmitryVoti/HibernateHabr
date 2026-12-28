@@ -3,7 +3,7 @@ package ru.habr.hibernate.example.parser;
 import lombok.extern.slf4j.Slf4j;
 import org.jsoup.nodes.Document;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedAuthorDto;
+import ru.habr.hibernate.example.dto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
 
 import java.math.BigDecimal;

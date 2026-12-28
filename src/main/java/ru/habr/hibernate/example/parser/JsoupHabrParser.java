@@ -5,7 +5,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedAuthorDto;
+import ru.habr.hibernate.example.dto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
 
 import java.math.BigDecimal;

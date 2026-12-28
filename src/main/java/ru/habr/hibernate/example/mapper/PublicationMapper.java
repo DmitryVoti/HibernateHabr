@@ -1,5 +1,6 @@
 package ru.habr.hibernate.example.mapper;
 
+import ru.habr.hibernate.example.dto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.entity.Author;
 import ru.habr.hibernate.example.entity.Category;
@@ -10,14 +11,14 @@ import java.util.Set;
 
 public class PublicationMapper {
 
-    public Author toAuthorEntity(ParsedPublicationDto.ParsedAuthorDto dto) {
+    public Author toAuthorEntity(ParsedAuthorDto dto) {
         Author author = new Author();
         author.setNickname(dto.nickname());
         updateAuthorEntity(author, dto);
         return author;
     }
 
-    public void updateAuthorEntity(Author author, ParsedPublicationDto.ParsedAuthorDto dto) {
+    public void updateAuthorEntity(Author author, ParsedAuthorDto dto) {
         if (dto.name() != null) {
             author.setName(dto.name());
         }

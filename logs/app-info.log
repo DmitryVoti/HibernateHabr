@@ -41,3 +41,39 @@
 2026-12-28 00:13:10.096 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T00:13:10.096884200] Синхронизировано статей: 20
 2026-12-28 00:14:39.585 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
 2026-12-28 00:14:39.589 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
+2026-12-28 21:26:31.451 [main] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: http://127.0.0.1:1/invalid
+2026-12-28 21:26:31.834 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 21:26:32.386 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 21:26:32.742 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habr_test_db;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABR_TEST_DB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 21:26:34.765 [main] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 21:26:34.772 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/SashaDrap/
+2026-12-28 21:26:35.658 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ivaneremenko/
+2026-12-28 21:26:36.112 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/sergeygals/
+2026-12-28 21:26:36.669 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Dmtr_You/
+2026-12-28 21:26:37.147 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/juks/
+2026-12-28 21:26:37.603 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TheStupidBear/
+2026-12-28 21:26:38.094 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/X_ray_ml/
+2026-12-28 21:26:38.379 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Ararkesh/
+2026-12-28 21:26:38.657 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Istomin36/
+2026-12-28 21:26:39.622 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TraPhro/
+2026-12-28 21:26:40.001 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/umarjo9/
+2026-12-28 21:26:40.356 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Wolta_R/
+2026-12-28 21:26:40.671 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Boomburum/
+2026-12-28 21:26:41.262 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/GlobalSign_admin/
+2026-12-28 21:26:41.728 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
+2026-12-28 21:26:42.323 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/nmivan/
+2026-12-28 21:26:42.689 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/PatientZero/
+2026-12-28 21:26:43.395 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/alanforester/
+2026-12-28 21:26:43.966 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Iron10/
+2026-12-28 21:26:44.733 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/beskov/

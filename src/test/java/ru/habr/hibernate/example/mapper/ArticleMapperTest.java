@@ -2,7 +2,7 @@ package ru.habr.hibernate.example.mapper;
 
 import org.junit.jupiter.api.Test;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedAuthorDto;
+import ru.habr.hibernate.example.dto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
 import ru.habr.hibernate.example.entity.Author;
 import ru.habr.hibernate.example.entity.Category;
