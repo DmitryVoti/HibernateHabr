@@ -242,3 +242,5 @@ insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,de
 2026-12-28 21:39:16.060 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Moisey777/
 2026-12-28 21:39:16.259 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
 2026-12-28 21:39:16.630 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T21:39:16.630940300] Синхронизировано статей: 20
+2026-12-28 21:41:41.055 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
+2026-12-28 21:41:41.059 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
