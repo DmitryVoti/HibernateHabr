@@ -1,9 +1,9 @@
 package ru.habr.hibernate.example.app;
 
 import org.junit.jupiter.api.Test;
-import ru.habr.hibernate.example.parser.HabrParser;
 
 import java.util.List;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -15,33 +15,52 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class AppRunnerSchedulerTest {
 
     @Test
-    void shouldRunPeriodicallyAndSurviveFailures() throws Exception {
-        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-        AtomicInteger runs = new AtomicInteger(0);
-        CountDownLatch latch = new CountDownLatch(3);
+    void shouldRunTaskRepeatedlyWithConfiguredDelay() throws Exception {
+        ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+        try {
+            AtomicInteger runs = new AtomicInteger();
+            ConcurrentLinkedQueue<Long> runTimes = new ConcurrentLinkedQueue<>();
+            CountDownLatch threeRuns = new CountDownLatch(3);
+            ResilientTaskScheduler scheduler = new ResilientTaskScheduler(executor);
 
-        HabrParser parser = doc -> {
-            int attempt = runs.incrementAndGet();
-            latch.countDown();
-            if (attempt == 1) {
-                throw new RuntimeException("Сбой на первом цикле");
-            }
-            return List.of();
-        };
+            scheduler.scheduleWithFixedDelay(() -> {
+                runs.incrementAndGet();
+                runTimes.add(System.nanoTime());
+                threeRuns.countDown();
+            }, 0, 100, TimeUnit.MILLISECONDS);
 
-        Runnable task = () -> {
-            try {
-                parser.parseArticles(null);
-            } catch (Exception ignored) {
-                // задача не должна ронять планировщик
-            }
-        };
+            assertTrue(threeRuns.await(2, TimeUnit.SECONDS), "Задача должна выполниться не менее трёх раз");
+            assertTrue(runs.get() >= 3);
+            List<Long> timestamps = List.copyOf(runTimes);
+            long firstIntervalMillis = TimeUnit.NANOSECONDS.toMillis(timestamps.get(1) - timestamps.get(0));
+            assertTrue(firstIntervalMillis >= 80, "Между циклами должна соблюдаться задержка 100 мс");
+        } finally {
+            executor.shutdownNow();
+            executor.awaitTermination(1, TimeUnit.SECONDS);
+        }
+    }
 
-        scheduler.scheduleWithFixedDelay(task, 0, 50, TimeUnit.MILLISECONDS);
-        boolean ok = latch.await(2, TimeUnit.SECONDS);
-        scheduler.shutdownNow();
+    @Test
+    void shouldContinueSchedulingAfterFirstExecutionFails() throws Exception {
+        ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+        try {
+            AtomicInteger runs = new AtomicInteger();
+            CountDownLatch threeRuns = new CountDownLatch(3);
+            ResilientTaskScheduler scheduler = new ResilientTaskScheduler(executor);
 
-        assertTrue(ok);
-        assertTrue(runs.get() >= 3);
+            scheduler.scheduleWithFixedDelay(() -> {
+                int attempt = runs.incrementAndGet();
+                threeRuns.countDown();
+                if (attempt == 1) {
+                    throw new IllegalStateException("Сбой в первом цикле");
+                }
+            }, 0, 50, TimeUnit.MILLISECONDS);
+
+            assertTrue(threeRuns.await(2, TimeUnit.SECONDS), "Планировщик должен пережить первый сбой");
+            assertTrue(runs.get() >= 3, "После сбоя должны состояться последующие циклы");
+        } finally {
+            executor.shutdownNow();
+            executor.awaitTermination(1, TimeUnit.SECONDS);
+        }
     }
 }
