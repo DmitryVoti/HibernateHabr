@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -20,6 +21,16 @@ import java.util.regex.Pattern;
 public class JsoupHabrParser implements HabrParser {
 
     private static final Pattern NUMBER_PATTERN = Pattern.compile("(\\d+)");
+
+    private final HabrAuthorLoader habrAuthorLoader;
+
+    public JsoupHabrParser() {
+        this(new HabrAuthorLoader(new JsoupHabrAuthorPageFetcher(), new JsoupHabrAuthorParser()));
+    }
+
+    public JsoupHabrParser(HabrAuthorLoader habrAuthorLoader) {
+        this.habrAuthorLoader = Objects.requireNonNull(habrAuthorLoader, "habrAuthorLoader");
+    }
 
     @Override
     public List<ParsedPublicationDto> parseArticles(Document document) {
@@ -32,7 +43,6 @@ public class JsoupHabrParser implements HabrParser {
         Elements articles = document.select("article.tm-articles-list__item");
         log.info("Найдено карточек статей на {}: {}", source, articles.size());
 
-        HabrAuthorLoader habrAuthorLoader = new HabrAuthorLoader(new JsoupHabrAuthorPageFetcher(), new JsoupHabrAuthorParser());
         List<ParsedPublicationDto> result = new ArrayList<>();
         for (Element article : articles) {
             try {
