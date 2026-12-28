@@ -1,8 +1,8 @@
 package ru.habr.hibernate.example.mapper;
 
 import org.junit.jupiter.api.Test;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedAuthorDto;
+import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
 import ru.habr.hibernate.example.entity.Author;
 import ru.habr.hibernate.example.entity.Category;
@@ -10,7 +10,6 @@ import ru.habr.hibernate.example.entity.Publication;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -21,65 +20,106 @@ class ArticleMapperTest {
     private final PublicationMapper mapper = new PublicationMapper();
 
     @Test
-    void shouldCreatePublicationWithBidirectionalInfoAndLinks() {
+    void shouldCreatePublicationAndKeepAllBidirectionalRelations() {
         Author author = new Author();
-        author.setId(1L);
         author.setNickname("ivan_dev");
+        author.setName("Иван");
 
-        Category javaCat = new Category();
-        javaCat.setSlug("java");
-        javaCat.setTitle("Java");
+        Category javaCategory = new Category();
+        javaCategory.setSlug("java");
+        javaCategory.setTitle("Java");
 
-        ParsedPublicationDto dto = new ParsedPublicationDto(
+        Category databaseCategory = new Category();
+        databaseCategory.setSlug("database");
+        databaseCategory.setTitle("Базы данных");
+
+        ParsedPublicationDto dto = dto(
                 "Заголовок",
-                LocalDateTime.of(2026, 12, 24, 12, 0),
-                5,
-                100,
-                "Превью",
-                "https://habr.com/img.png",
                 "https://habr.com/ru/articles/1/",
-                new ParsedAuthorDto("ivan_dev", "Иван", BigDecimal.ONE, 10),
-                List.of(new ParsedCategoryDto("java", "Java"))
+                List.of(
+                        new ParsedCategoryDto("java", "Java"),
+                        new ParsedCategoryDto("database", "Базы данных")
+                )
         );
 
-        Publication pub = mapper.toPublicationEntity(dto, author, new HashSet<>(Set.of(javaCat)));
+        Publication publication = mapper.toPublicationEntity(
+                dto,
+                author,
+                Set.of(javaCategory, databaseCategory)
+        );
 
-        assertNotNull(pub.getInfo());
-        assertSame(pub, pub.getInfo().getPublication());
-        assertEquals("https://habr.com/ru/articles/1/", pub.getInfo().getFullTextUrl());
-        assertSame(author, pub.getAuthor());
-        assertTrue(pub.getCategories().contains(javaCat));
-        assertTrue(javaCat.getPublications().contains(pub));
+        assertNotNull(publication.getInfo());
+        assertSame(publication, publication.getInfo().getPublication());
+        assertEquals(dto.fullTextUrl(), publication.getInfo().getFullTextUrl());
+
+        assertSame(author, publication.getAuthor());
+        assertTrue(author.getPublications().contains(publication));
+
+        assertEquals(2, publication.getCategories().size());
+        assertTrue(publication.getCategories().containsAll(Set.of(javaCategory, databaseCategory)));
+        assertTrue(javaCategory.getPublications().contains(publication));
+        assertTrue(databaseCategory.getPublications().contains(publication));
     }
 
     @Test
-    void shouldUpdateExistingPublicationWithoutLosingId() {
-        Author author = new Author();
-        author.setNickname("ivan_dev");
+    void shouldUpdateExistingPublicationWithoutLosingIdOrStaleRelations() {
+        Author oldAuthor = new Author();
+        oldAuthor.setNickname("old_author");
+        Author newAuthor = new Author();
+        newAuthor.setNickname("new_author");
+
+        Category oldCategory = new Category();
+        oldCategory.setSlug("old");
+        oldCategory.setTitle("Старая категория");
+        Category newCategory = new Category();
+        newCategory.setSlug("new");
+        newCategory.setTitle("Новая категория");
 
         Publication existing = new Publication();
         existing.setId(42L);
-        existing.setTitle("Старый");
-        existing.setViewsCount(10);
+        existing.setTitle("Старый заголовок");
+        existing.setAuthor(oldAuthor);
+        oldAuthor.addPublication(existing);
+        existing.addCategory(oldCategory);
 
-        ParsedPublicationDto updatedDto = new ParsedPublicationDto(
+        ParsedPublicationDto updatedDto = dto(
                 "Новый заголовок",
-                LocalDateTime.of(2026, 12, 25, 10, 0),
-                8,
-                500,
-                "Новое превью",
-                null,
                 "https://habr.com/ru/articles/1/",
-                new ParsedAuthorDto("ivan_dev", "Иван", BigDecimal.ONE, 10),
-                List.of()
+                List.of(new ParsedCategoryDto("new", "Новая категория"))
         );
 
-        mapper.updatePublicationEntity(existing, updatedDto, author, Set.of());
+        mapper.updatePublicationEntity(existing, updatedDto, newAuthor, Set.of(newCategory));
 
         assertEquals(42L, existing.getId());
         assertEquals("Новый заголовок", existing.getTitle());
         assertEquals(500, existing.getViewsCount());
         assertNotNull(existing.getInfo());
         assertSame(existing, existing.getInfo().getPublication());
+
+        assertSame(newAuthor, existing.getAuthor());
+        assertFalse(oldAuthor.getPublications().contains(existing));
+        assertTrue(newAuthor.getPublications().contains(existing));
+
+        assertEquals(Set.of(newCategory), existing.getCategories());
+        assertFalse(oldCategory.getPublications().contains(existing));
+        assertTrue(newCategory.getPublications().contains(existing));
+    }
+
+    private ParsedPublicationDto dto(
+            String title,
+            String url,
+            List<ParsedCategoryDto> categories
+    ) {
+        return new ParsedPublicationDto(
+                title,
+                LocalDateTime.of(2026, 12, 24, 12, 0),
+                5,
+                500,
+                "Превью",
+                "https://habr.com/img.png",
+                url,
+                new ParsedAuthorDto("ivan_dev", "Иван", BigDecimal.ONE, 10),
+                categories
+        );
     }
 }
