@@ -69,7 +69,22 @@ public class PublicationMapper {
         publication.setReadingTime(dto.readingTime());
         publication.setViewsCount(dto.viewsCount());
         publication.setPreviewText(dto.previewText());
-        publication.setAuthor(author);
+
+        Author previousAuthor = publication.getAuthor();
+        if (previousAuthor != null && previousAuthor != author) {
+            previousAuthor.removePublication(publication);
+        }
+        if (author == null) {
+            publication.setAuthor(null);
+        } else if (!author.getPublications().contains(publication)) {
+            author.addPublication(publication);
+        } else {
+            publication.setAuthor(author);
+        }
+
+        for (Category oldCategory : Set.copyOf(publication.getCategories())) {
+            publication.removeCategory(oldCategory);
+        }
 
         Info info = publication.getInfo();
         if (info == null) {
@@ -79,7 +94,6 @@ public class PublicationMapper {
         }
         info.setImageUrl(dto.imageUrl());
 
-        publication.getCategories().clear();
         if (categories != null) {
             for (Category category : categories) {
                 publication.addCategory(category);
