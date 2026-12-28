@@ -77,3 +77,107 @@
 2026-12-28 21:26:43.395 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/alanforester/
 2026-12-28 21:26:43.966 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Iron10/
 2026-12-28 21:26:44.733 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/beskov/
+2026-12-28 21:30:01.487 [main] INFO  r.h.hibernate.example.app.AppRunner - H2 консоль доступна по адресу: http://26.27.150.246:8082
+2026-12-28 21:30:01.573 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 21:30:01.901 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 21:30:02.047 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABRDB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 21:30:02.793 [pool-1-thread-1] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: https://habr.com/ru/articles/
+2026-12-28 21:30:03.677 [pool-1-thread-1] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 21:30:03.682 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Anastasia_Beriukhova/
+2026-12-28 21:30:03.771 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ilyshaya/
+2026-12-28 21:30:03.940 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TraPhro/
+2026-12-28 21:30:04.288 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Melamed69/
+2026-12-28 21:30:06.146 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ViRtI862/
+2026-12-28 21:30:06.729 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/mipo256/
+2026-12-28 21:30:08.317 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Latex/
+2026-12-28 21:30:09.208 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Ararkesh/
+2026-12-28 21:30:09.279 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Tatsuya_Hoshino/
+2026-12-28 21:30:10.945 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/lennikov/
+2026-12-28 21:30:12.018 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/CaeserXIV/
+2026-12-28 21:30:12.762 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/youuma1/
+2026-12-28 21:30:13.823 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/loft-gym/
+2026-12-28 21:30:14.730 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Engineerprivacy/
+2026-12-28 21:30:15.980 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/T1_IT/
+2026-12-28 21:30:16.714 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/MaFrance351/
+2026-12-28 21:30:18.669 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Kharsirr/
+2026-12-28 21:30:19.889 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Moisey777/
+2026-12-28 21:30:20.881 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
+2026-12-28 21:30:21.005 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TrexSelectel/
+2026-12-28 21:30:24.003 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.003 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "10.00 (4)"
+Value too long for column "RATING NUMERIC(3, 2)": "10.00 (4)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.010 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.010 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "25.20 (4)"
+Value too long for column "RATING NUMERIC(3, 2)": "25.20 (4)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.019 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.019 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "42.40 (4)"
+Value too long for column "RATING NUMERIC(3, 2)": "42.40 (4)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.082 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.082 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "35.00 (4)"
+Value too long for column "RATING NUMERIC(3, 2)": "35.00 (4)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.084 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.085 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "213.80 (5)"
+Value too long for column "RATING NUMERIC(3, 2)": "213.80 (5)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.100 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.100 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "57.00 (4)"
+Value too long for column "RATING NUMERIC(3, 2)": "57.00 (4)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.102 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - HHH000247: ErrorCode: 22001, SQLState: 22001
+2026-12-28 21:30:24.102 [pool-1-thread-1] WARN  org.hibernate.orm.jdbc.error - Значение слишком длинное для поля "RATING NUMERIC(3, 2)": "124.50 (5)"
+Value too long for column "RATING NUMERIC(3, 2)": "124.50 (5)"; SQL statement:
+insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,default) [22001-252]
+2026-12-28 21:30:24.103 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T21:30:24.102701400] Синхронизировано статей: 20
+2026-12-28 21:33:32.642 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
+2026-12-28 21:33:32.647 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
+2026-12-28 21:33:42.613 [main] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: http://127.0.0.1:1/invalid
+2026-12-28 21:33:42.924 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 21:33:43.416 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 21:33:43.741 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habr_test_db;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABR_TEST_DB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 21:33:45.724 [main] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 21:33:45.732 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/SashaDrap/
+2026-12-28 21:33:46.106 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ivaneremenko/
+2026-12-28 21:33:47.412 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/sergeygals/
+2026-12-28 21:33:47.936 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Dmtr_You/
+2026-12-28 21:33:48.547 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/juks/
+2026-12-28 21:33:49.265 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TheStupidBear/
+2026-12-28 21:33:49.752 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/X_ray_ml/
+2026-12-28 21:33:50.532 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Ararkesh/
+2026-12-28 21:33:51.238 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Istomin36/
+2026-12-28 21:33:51.314 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TraPhro/
+2026-12-28 21:33:52.652 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/umarjo9/
+2026-12-28 21:33:53.525 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Wolta_R/
+2026-12-28 21:33:54.243 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Boomburum/
+2026-12-28 21:33:54.821 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/GlobalSign_admin/
+2026-12-28 21:33:55.053 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
+2026-12-28 21:33:55.292 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/nmivan/
+2026-12-28 21:33:55.389 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/PatientZero/
+2026-12-28 21:33:55.827 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/alanforester/
+2026-12-28 21:33:56.004 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Iron10/
+2026-12-28 21:33:56.292 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/beskov/

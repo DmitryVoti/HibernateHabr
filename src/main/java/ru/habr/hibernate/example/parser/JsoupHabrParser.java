@@ -7,6 +7,8 @@ import org.jsoup.select.Elements;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
+import ru.habr.hibernate.example.fetcher.JsoupHabrAuthorPageFetcher;
+import ru.habr.hibernate.example.service.HabrAuthorLoader;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -32,10 +34,11 @@ public class JsoupHabrParser implements HabrParser {
         Elements articles = document.select("article.tm-articles-list__item");
         log.info("Найдено карточек статей на {}: {}", source, articles.size());
 
+        HabrAuthorLoader habrAuthorLoader = new HabrAuthorLoader(new JsoupHabrAuthorPageFetcher(), new JsoupHabrAuthorParser());
         List<ParsedPublicationDto> result = new ArrayList<>();
         for (Element article : articles) {
             try {
-                ParsedPublicationDto dto = parseArticle(article);
+                ParsedPublicationDto dto = parseArticle(article, habrAuthorLoader);
                 if (dto != null) {
                     result.add(dto);
                 }
@@ -46,7 +49,7 @@ public class JsoupHabrParser implements HabrParser {
         return result;
     }
 
-    private ParsedPublicationDto parseArticle(Element article) {
+    private ParsedPublicationDto parseArticle(Element article, HabrAuthorLoader habrAuthorLoader) {
         Element titleLink = article.selectFirst("a.tm-title__link");
         if (titleLink == null) {
             return null;
@@ -69,7 +72,6 @@ public class JsoupHabrParser implements HabrParser {
         Element img = article.selectFirst("img.lead-image, .lead .cover img, .tm-article-snippet__lead-image img");
         String imageUrl = img != null ? blankToNull(img.attr("src")) : null;
 
-        ParsedAuthorDto author = parseAuthor(article);
         List<ParsedCategoryDto> categories = parseCategories(article);
 
         return new ParsedPublicationDto(
@@ -80,31 +82,23 @@ public class JsoupHabrParser implements HabrParser {
                 previewText,
                 imageUrl,
                 fullTextUrl,
-                author,
+                habrAuthorLoader.load(parseAuthorNickname(article)),
                 categories
         );
     }
 
-    private ParsedAuthorDto parseAuthor(Element article) {
+    private String parseAuthorNickname(Element article) {
         Element userInfo = article.selectFirst("a.tm-user-info__username");
-        String nickname = "unknown";
-        String name = "Unknown";
-
-        if (userInfo != null) {
-            String text = userInfo.text().trim();
-            if (!text.isEmpty()) {
-                name = text;
-            }
-            String href = userInfo.attr("href");
-            String cleaned = href.replaceAll("/+$", "");
-            int idx = cleaned.lastIndexOf('/');
-            if (idx >= 0 && idx + 1 < cleaned.length()) {
-                nickname = cleaned.substring(idx + 1);
-            } else if (!text.isEmpty()) {
-                nickname = text;
-            }
+        if (userInfo == null) {
+            return "unknown";
         }
-        return new ParsedAuthorDto(nickname, name, BigDecimal.ZERO, 0);
+        String href = userInfo.attr("href").replaceAll("/+$", "");
+        int idx = href.lastIndexOf('/');
+        if (idx < 0 || idx + 1 >= href.length()) {
+            return "unknown";
+        }
+        String nickname = href.substring(idx + 1);
+        return nickname.isBlank() ? null : nickname;
     }
 
     private List<ParsedCategoryDto> parseCategories(Element article) {
