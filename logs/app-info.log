@@ -181,3 +181,41 @@ insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,de
 2026-12-28 21:33:55.827 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/alanforester/
 2026-12-28 21:33:56.004 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Iron10/
 2026-12-28 21:33:56.292 [main] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/beskov/
+2026-12-28 21:34:05.183 [main] INFO  r.h.hibernate.example.app.AppRunner - H2 консоль доступна по адресу: http://26.27.150.246:8082
+2026-12-28 21:34:05.228 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 21:34:05.554 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 21:34:05.696 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABRDB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 21:34:06.438 [pool-1-thread-1] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: https://habr.com/ru/articles/
+2026-12-28 21:34:07.020 [pool-1-thread-1] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 21:34:07.024 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/andruha80/
+2026-12-28 21:34:07.723 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Anastasia_Beriukhova/
+2026-12-28 21:34:07.799 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ilyshaya/
+2026-12-28 21:34:08.042 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/TraPhro/
+2026-12-28 21:34:08.312 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Melamed69/
+2026-12-28 21:34:08.389 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/ViRtI862/
+2026-12-28 21:34:08.564 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/mipo256/
+2026-12-28 21:34:08.918 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Latex/
+2026-12-28 21:34:09.000 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Ararkesh/
+2026-12-28 21:34:09.226 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Tatsuya_Hoshino/
+2026-12-28 21:34:09.434 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/lennikov/
+2026-12-28 21:34:09.609 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/CaeserXIV/
+2026-12-28 21:34:09.943 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/youuma1/
+2026-12-28 21:34:10.193 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/loft-gym/
+2026-12-28 21:34:10.615 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Engineerprivacy/
+2026-12-28 21:34:10.804 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/T1_IT/
+2026-12-28 21:34:11.088 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/MaFrance351/
+2026-12-28 21:34:11.305 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Kharsirr/
+2026-12-28 21:34:11.511 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/Moisey777/
+2026-12-28 21:34:11.733 [pool-1-thread-1] INFO  r.h.h.e.f.JsoupHabrAuthorPageFetcher - Загрузка страницы автора Habr: https://habr.com/ru/users/DrArgentum/
+2026-12-28 21:34:12.366 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T21:34:12.366125400] Синхронизировано статей: 20
