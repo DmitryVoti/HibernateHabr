@@ -244,3 +244,65 @@ insert into authors (followers_count,name,nickname,rating,id) values (?,?,?,?,de
 2026-12-28 21:39:16.630 [pool-1-thread-1] INFO  r.h.hibernate.example.app.AppRunner - [2026-12-28T21:39:16.630940300] Синхронизировано статей: 20
 2026-12-28 21:41:41.055 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Остановка приложения, закрытие соединений...
 2026-12-28 21:41:41.059 [Thread-2] INFO  r.h.hibernate.example.app.AppRunner - Ресурсы успешно освобождены.
+2026-12-28 22:22:51.035 [main] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: http://127.0.0.1:1/invalid
+2026-12-28 22:22:51.331 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 22:22:51.821 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 22:22:52.135 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habr_test_db;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABR_TEST_DB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 22:22:53.481 [main] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 22:26:36.342 [main] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: http://127.0.0.1:1/invalid
+2026-12-28 22:26:36.621 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 22:26:37.092 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 22:26:37.396 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habr_test_db;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABR_TEST_DB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 22:26:39.319 [main] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
+2026-12-28 22:29:57.602 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 22:29:57.957 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 22:29:58.108 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habr_test_db;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABR_TEST_DB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 22:30:12.578 [main] INFO  r.h.h.e.fetcher.JsoupHabrPageFetcher - Загрузка страницы Habr: http://127.0.0.1:1/invalid
+2026-12-28 22:30:12.884 [main] INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.17.Final
+2026-12-28 22:30:13.392 [main] WARN  o.hibernate.orm.connections.pooling - HHH10001002: Using built-in connection pool (not intended for production use)
+2026-12-28 22:30:13.705 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:habr_test_db;DB_CLOSE_DELAY=-1]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HABR_TEST_DB/PUBLIC
+	Autocommit mode: false
+	Isolation level: READ_COMMITTED
+	JDBC fetch size: 100
+	Pool: DriverManagerConnectionProvider
+	Minimum pool size: 1
+	Maximum pool size: 20
+2026-12-28 22:30:15.769 [main] INFO  r.h.h.example.parser.JsoupHabrParser - Найдено карточек статей на https://habr.com/ru/articles/: 20
