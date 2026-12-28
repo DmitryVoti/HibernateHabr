@@ -75,7 +75,8 @@ public class AppRunner {
 
         registerShutdownHook(scheduler, sessionFactory, webServer);
 
-        scheduler.scheduleWithFixedDelay(syncTask, 0, periodSeconds, TimeUnit.SECONDS);
+        new ResilientTaskScheduler(scheduler)
+                .scheduleWithFixedDelay(syncTask, 0, periodSeconds, TimeUnit.SECONDS);
     }
 
     private Server startH2ConsoleIfEnabled() {
