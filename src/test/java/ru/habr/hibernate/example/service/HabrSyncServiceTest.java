@@ -9,8 +9,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedAuthorDto;
+import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
 import ru.habr.hibernate.example.entity.Author;
 import ru.habr.hibernate.example.entity.Category;
@@ -25,6 +25,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -36,15 +37,15 @@ class HabrSyncServiceTest {
     @Mock private AuthorUpsertService authorUpsertService;
     @Mock private CategoryUpsertService categoryUpsertService;
     @Mock private PublicationRepository publicationRepository;
+
     @Spy private PublicationMapper publicationMapper = new PublicationMapper();
 
     private HabrSyncService syncService;
 
     @BeforeEach
     void setUp() {
-        lenient().when(sessionFactory.getCurrentSession()).thenReturn(session);
-        lenient().when(session.beginTransaction()).thenReturn(transaction);
-        lenient().when(transaction.isActive()).thenReturn(true);
+        when(sessionFactory.getCurrentSession()).thenReturn(session);
+        when(session.beginTransaction()).thenReturn(transaction);
 
         syncService = new HabrSyncService(
                 sessionFactory,
@@ -69,44 +70,60 @@ class HabrSyncServiceTest {
         );
     }
 
-    @Test
-    void shouldSaveNewPublicationAndCommit() {
-        ParsedPublicationDto dto = sampleDto("https://habr.com/ru/articles/10/", 100);
+    private void stubUpserts(ParsedPublicationDto dto) {
         when(authorUpsertService.upsert(dto.author())).thenReturn(new Author());
         when(categoryUpsertService.upsertAll(dto.categories())).thenReturn(Set.of(new Category()));
+    }
+
+    @Test
+    void shouldSaveNewPublicationAndCommitTransaction() {
+        ParsedPublicationDto dto = sampleDto("https://habr.com/ru/articles/10/", 100);
+        stubUpserts(dto);
         when(publicationRepository.findByFullTextUrl(dto.fullTextUrl())).thenReturn(Optional.empty());
 
         syncService.saveOrUpdateArticles(List.of(dto));
 
+        verify(sessionFactory).getCurrentSession();
+        verify(session).beginTransaction();
+        verify(authorUpsertService).upsert(dto.author());
+        verify(categoryUpsertService).upsertAll(dto.categories());
         verify(publicationRepository).save(any(Publication.class));
         verify(transaction).commit();
         verify(transaction, never()).rollback();
     }
 
     @Test
-    void shouldUpdateExistingPublicationWithoutDuplicateSave() {
+    void shouldUpdateExistingPublicationWithoutCreatingDuplicate() {
         ParsedPublicationDto dto = sampleDto("https://habr.com/ru/articles/10/", 250);
         Publication existing = new Publication();
         existing.setId(5L);
-
-        when(authorUpsertService.upsert(dto.author())).thenReturn(new Author());
-        when(categoryUpsertService.upsertAll(dto.categories())).thenReturn(Set.of(new Category()));
+        stubUpserts(dto);
         when(publicationRepository.findByFullTextUrl(dto.fullTextUrl())).thenReturn(Optional.of(existing));
 
         syncService.saveOrUpdateArticles(List.of(dto));
 
+        verify(authorUpsertService).upsert(dto.author());
+        verify(categoryUpsertService).upsertAll(dto.categories());
         verify(publicationRepository, never()).save(any());
         verify(publicationMapper).updatePublicationEntity(eq(existing), eq(dto), any(), any());
         verify(transaction).commit();
+        verify(transaction, never()).rollback();
     }
 
     @Test
-    void shouldRollbackTransactionOnError() {
+    void shouldRollbackTransactionWhenSavingPublicationFails() {
         ParsedPublicationDto dto = sampleDto("https://habr.com/ru/articles/10/", 250);
-        when(authorUpsertService.upsert(dto.author())).thenThrow(new RuntimeException("DB boom"));
+        stubUpserts(dto);
+        when(publicationRepository.findByFullTextUrl(dto.fullTextUrl())).thenReturn(Optional.empty());
+        doThrow(new RuntimeException("Ошибка сохранения публикации"))
+                .when(publicationRepository).save(any(Publication.class));
+        when(transaction.isActive()).thenReturn(true);
 
         syncService.saveOrUpdateArticles(List.of(dto));
 
+        verify(authorUpsertService).upsert(dto.author());
+        verify(categoryUpsertService).upsertAll(dto.categories());
+        verify(publicationRepository).save(any(Publication.class));
         verify(transaction).rollback();
         verify(transaction, never()).commit();
     }
