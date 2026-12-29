@@ -7,7 +7,10 @@
         <!-- Параметры подключения к БД H2 -->
         <property name="hibernate.connection.driver_class">org.h2.Driver</property>
         <!-- База в памяти (очищается после закрытия программы) -->
-        <property name="hibernate.connection.url">jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1</property>
+
+<!--    <property name="hibernate.connection.url">jdbc:h2:mem:habrdb;DB_CLOSE_DELAY=-1</property>-->
+
+        <property name="hibernate.connection.url">jdbc:h2:file:./data/habrdb;DB_CLOSE_DELAY=-1</property>
         <property name="hibernate.connection.username">user</property>
         <property name="hibernate.connection.password">user</property>
 
@@ -19,7 +22,8 @@
         <property name="hibernate.format_sql">true</property>
 
         <!-- Автоматическое создание и удаление таблиц при запуске -->
-        <property name="hibernate.hbm2ddl.auto">create-drop</property>
+<!--    <property name="hibernate.hbm2ddl.auto">create-drop</property>-->
+        <property name="hibernate.hbm2ddl.auto">update</property>
 
         <!-- регистрация сущностей -->
         <mapping class="ru.habr.hibernate.example.entity.Author"/>
