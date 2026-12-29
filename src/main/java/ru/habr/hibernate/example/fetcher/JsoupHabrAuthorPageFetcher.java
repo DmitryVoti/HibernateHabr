@@ -11,6 +11,7 @@ public class JsoupHabrAuthorPageFetcher implements HabrAuthorPageFetcher {
 
     private static final String DEFAULT_BASE_URL = "https://habr.com/ru/users/";
     private static final int DEFAULT_TIMEOUT_MS = 15_000;
+    private static final long RETRY_DELAY_MS = 600L;
 
     private static final String USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
@@ -41,16 +42,34 @@ public class JsoupHabrAuthorPageFetcher implements HabrAuthorPageFetcher {
         String nick = nickname.trim();
         String targetUrl = baseUrl + nick + "/";
 
+        IOException lastError = null;
+        for (int attempt = 1; attempt <= 2; attempt++) {
+            try {
+                log.info("Загрузка страницы автора Habr (попытка {}): {}", attempt, targetUrl);
+                return Jsoup.connect(targetUrl)
+                        .userAgent(USER_AGENT)
+                        .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+                        .header("Accept-Language", "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7")
+                        .timeout(timeoutMs)
+                        .get();
+            } catch (IOException e) {
+                lastError = e;
+                log.warn("Не удалось загрузить страницу автора Habr [{}] (попытка {}): {}",
+                        targetUrl, attempt, e.getMessage());
+                if (attempt < 2) {
+                    sleepQuietly(RETRY_DELAY_MS);
+                }
+            }
+        }
+
+        throw new IllegalStateException("Не удалось загрузить страницу " + targetUrl, lastError);
+    }
+
+    private static void sleepQuietly(long delayMs) {
         try {
-            log.info("Загрузка страницы автора Habr: {}", targetUrl);
-            return Jsoup.connect(targetUrl)
-                    .userAgent(USER_AGENT)
-                    .timeout(timeoutMs)
-                    .get();
-        } catch (IOException e) {
-            log.error("Не удалось загрузить страницу автора Habr [{}]: {}",
-                    targetUrl, e.getMessage(), e);
-            throw new IllegalStateException("Не удалось загрузить страницу " + targetUrl, e);
+            Thread.sleep(delayMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 
