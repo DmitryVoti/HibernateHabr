@@ -1,72 +1,63 @@
 package ru.habr.hibernate.example.parser;
 
 import lombok.extern.slf4j.Slf4j;
-import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
-import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedAuthorDto;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto.ParsedCategoryDto;
+import ru.habr.hibernate.example.fetcher.JsoupHabrAuthorPageFetcher;
+import ru.habr.hibernate.example.service.HabrAuthorLoader;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Slf4j
 public class JsoupHabrParser implements HabrParser {
 
-    private static final String DEFAULT_URL = "https://habr.com/ru/articles/";
-    private static final String USER_AGENT =
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
     private static final Pattern NUMBER_PATTERN = Pattern.compile("(\\d+)");
 
-    private final String feedUrl;
+    private final HabrAuthorLoader habrAuthorLoader;
 
     public JsoupHabrParser() {
-        this(DEFAULT_URL);
+        this(new HabrAuthorLoader(new JsoupHabrAuthorPageFetcher(), new JsoupHabrAuthorParser()));
     }
 
-    public JsoupHabrParser(String feedUrl) {
-        this.feedUrl = feedUrl;
+    public JsoupHabrParser(HabrAuthorLoader habrAuthorLoader) {
+        this.habrAuthorLoader = Objects.requireNonNull(habrAuthorLoader, "habrAuthorLoader");
     }
 
     @Override
-    public List<ParsedPublicationDto> parseArticles() {
+    public List<ParsedPublicationDto> parseArticles(Document document) {
+        if (document == null) {
+            log.warn("Передан null Document в JsoupHabrParser");
+            return List.of();
+        }
+
+        String source = document.location().isBlank() ? "document" : document.location();
+        Elements articles = document.select("article.tm-articles-list__item");
+        log.info("Найдено карточек статей на {}: {}", source, articles.size());
+
         List<ParsedPublicationDto> result = new ArrayList<>();
-        try {
-            Document doc = Jsoup.connect(feedUrl)
-                    .userAgent(USER_AGENT)
-                    .timeout(15_000)
-                    .get();
-
-            Elements articles = doc.select("article.tm-articles-list__item");
-            log.info("Найдено карточек статей на {}: {}", feedUrl, articles.size());
-
-            for (Element article : articles) {
-                try {
-                    ParsedPublicationDto dto = parseArticle(article);
-                    if (dto != null) {
-                        result.add(dto);
-                    }
-                } catch (Exception e) {
-                    log.error("Ошибка парсинга отдельной карточки статьи: {}", e.getMessage(), e);
+        for (Element article : articles) {
+            try {
+                ParsedPublicationDto dto = parseArticle(article, habrAuthorLoader);
+                if (dto != null) {
+                    result.add(dto);
                 }
+            } catch (Exception e) {
+                log.error("Ошибка парсинга отдельной карточки статьи: {}", e.getMessage(), e);
             }
-        } catch (Exception e) {
-            log.error("Не удалось загрузить ленту Habr [{}]: {}", feedUrl, e.getMessage(), e);
         }
         return result;
     }
 
-    private ParsedPublicationDto parseArticle(Element article) {
+    private ParsedPublicationDto parseArticle(Element article, HabrAuthorLoader habrAuthorLoader) {
         Element titleLink = article.selectFirst("a.tm-title__link");
         if (titleLink == null) {
             return null;
@@ -86,10 +77,9 @@ public class JsoupHabrParser implements HabrParser {
             previewText = previewText.substring(0, 1000);
         }
 
-        Element img = article.selectFirst(".tm-article-snippet__lead-image img, img.tm-media-object__img");
+        Element img = article.selectFirst("img.lead-image, .lead .cover img, .tm-article-snippet__lead-image img");
         String imageUrl = img != null ? blankToNull(img.attr("src")) : null;
 
-        ParsedAuthorDto author = parseAuthor(article);
         List<ParsedCategoryDto> categories = parseCategories(article);
 
         return new ParsedPublicationDto(
@@ -100,31 +90,23 @@ public class JsoupHabrParser implements HabrParser {
                 previewText,
                 imageUrl,
                 fullTextUrl,
-                author,
+                habrAuthorLoader.load(parseAuthorNickname(article)),
                 categories
         );
     }
 
-    private ParsedAuthorDto parseAuthor(Element article) {
+    private String parseAuthorNickname(Element article) {
         Element userInfo = article.selectFirst("a.tm-user-info__username");
-        String nickname = "unknown";
-        String name = "Unknown";
-
-        if (userInfo != null) {
-            String text = userInfo.text().trim();
-            if (!text.isEmpty()) {
-                name = text;
-            }
-            String href = userInfo.attr("href");
-            String cleaned = href.replaceAll("/+$", "");
-            int idx = cleaned.lastIndexOf('/');
-            if (idx >= 0 && idx + 1 < cleaned.length()) {
-                nickname = cleaned.substring(idx + 1);
-            } else if (!text.isEmpty()) {
-                nickname = text;
-            }
+        if (userInfo == null) {
+            return "unknown";
         }
-        return new ParsedAuthorDto(nickname, name, BigDecimal.ZERO, 0);
+        String href = userInfo.attr("href").replaceAll("/+$", "");
+        int idx = href.lastIndexOf('/');
+        if (idx < 0 || idx + 1 >= href.length()) {
+            return "unknown";
+        }
+        String nickname = href.substring(idx + 1);
+        return nickname.isBlank() ? null : nickname;
     }
 
     private List<ParsedCategoryDto> parseCategories(Element article) {

@@ -5,11 +5,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.h2.tools.Server;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.jsoup.nodes.Document;
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
+import ru.habr.hibernate.example.fetcher.HabrPageFetcher;
 import ru.habr.hibernate.example.mapper.PublicationMapper;
 import ru.habr.hibernate.example.parser.HabrParser;
+import ru.habr.hibernate.example.parser.MockHabrParser;
 import ru.habr.hibernate.example.repository.AuthorRepository;
 import ru.habr.hibernate.example.repository.CategoryRepository;
 import ru.habr.hibernate.example.repository.PublicationRepository;
@@ -28,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 @AllArgsConstructor
 public class AppRunner {
 
+    private final HabrPageFetcher pageFetcher;
     private final HabrParser parser;
     private final long periodSeconds;
     private final boolean enableH2Console;
@@ -56,7 +58,10 @@ public class AppRunner {
 
         Runnable syncTask = () -> {
             try {
-                List<ParsedPublicationDto> parsedArticles = parser.parseArticles();
+                Document document = (parser instanceof MockHabrParser)
+                        ? null
+                        : pageFetcher.fetch(null);
+                List<ParsedPublicationDto> parsedArticles = parser.parseArticles(document);
                 if (!parsedArticles.isEmpty()) {
                     syncService.saveOrUpdateArticles(parsedArticles);
                     log.info("[{}] Синхронизировано статей: {}", LocalDateTime.now(), parsedArticles.size());
@@ -70,7 +75,8 @@ public class AppRunner {
 
         registerShutdownHook(scheduler, sessionFactory, webServer);
 
-        scheduler.scheduleWithFixedDelay(syncTask, 0, periodSeconds, TimeUnit.SECONDS);
+        new ResilientTaskScheduler(scheduler)
+                .scheduleWithFixedDelay(syncTask, 0, periodSeconds, TimeUnit.SECONDS);
     }
 
     private Server startH2ConsoleIfEnabled() {
