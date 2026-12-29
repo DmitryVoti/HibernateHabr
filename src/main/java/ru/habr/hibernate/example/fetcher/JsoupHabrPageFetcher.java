@@ -5,6 +5,7 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 
 import java.io.IOException;
+import java.net.URI;
 
 @Slf4j
 public class JsoupHabrPageFetcher implements HabrPageFetcher {
@@ -33,6 +34,35 @@ public class JsoupHabrPageFetcher implements HabrPageFetcher {
 
     public Document fetch() {
         return fetch(feedUrl);
+    }
+
+    public Document fetchPage(int page) {
+        if (page < 1) {
+            throw new IllegalArgumentException("Номер страницы должен быть >= 1");
+        }
+        return fetch(buildPageUrl(page));
+    }
+
+    public Document fetch(int page) {
+        return fetchPage(page);
+    }
+
+    private String buildPageUrl(int page) {
+        if (page <= 1) {
+            return feedUrl;
+        }
+        String base = feedUrl.endsWith("/") ? feedUrl : feedUrl + "/";
+        URI uri = URI.create(base);
+        String path = uri.getPath();
+        if (path == null || path.isBlank()) {
+            path = "/";
+        }
+        if (!path.endsWith("/")) {
+            path = path + "/";
+        }
+        String pagedPath = path + "page" + page + "/";
+        String query = uri.getRawQuery();
+        return uri.getScheme() + "://" + uri.getAuthority() + pagedPath + (query != null ? "?" + query : "");
     }
 
     @Override
